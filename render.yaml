@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: equilibris-marketing
+    runtime: static
+    branch: main
+    buildCommand: bun install --frozen-lockfile && bun run build:static
+    staticPublishPath: ./out
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: BUN_VERSION
+        value: "1.4.4"
+    routes:
+      - type: rewrite
+        source: /intro
+        destination: /intro.html
+      - type: rewrite
+        source: /product-map
+        destination: /product-map.html

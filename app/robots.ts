@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+export const dynamic = 'force-static'
+
 // These pages stay out of search engines, but the link-preview bots that honour
 // robots.txt (X, LinkedIn, Facebook) may fetch them so shared links get a card.
 // Rules match by prefix, so '/product-map' also covers '/product-map.html'.
