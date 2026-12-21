@@ -16,7 +16,7 @@ no database, and no auth.
 - Hand-written design system in `app/globals.css` — no Tailwind utilities.
 - **consola** for backend logs; **OpenTelemetry** (`@vercel/otel`) →
   **Honeycomb** for traces (optional).
-- Deployed on **Vercel** (DNS + SSL already configured).
+- Deployable as a Render static site or a Next.js app on Vercel.
 
 ## Quick start
 
@@ -54,6 +54,26 @@ scripts (in `app/page.tsx` and mirrored in `public/index.html`) power it:
 The `sig` is an HMAC over `embed_token:origin`, so the snippet only works on
 `https://equilibris.ai` — regenerate it in the qualified.at dashboard if the
 origin ever changes.
+
+## Deploy to Render
+
+1. In the [Render dashboard](https://dashboard.render.com/), choose **New → Blueprint**
+   and connect `equilibris-ai/marketing-site` on `main`. Review the single static
+   site in `render.yaml` and apply it. No server or secrets are required.
+2. On the assigned `onrender.com` host, check `/`, `/intro`, `/product-map`,
+   `/robots.txt`, `/sitemap.xml`, and a missing path (404). The production
+   waitlist embed requires the exact origin above.
+3. Add **equilibris.ai** first under **Settings → Custom Domains**. Render adds
+   `www` and redirects it to the apex. Save the previous web records for rollback.
+   Follow Render's DNS targets at DNS Made Easy for the apex and `www` only.
+   Leave Gandi nameservers, mail records and other subdomains unchanged.
+4. Verify TLS, the `www` redirect, and the waitlist on the production domain
+   before retiring the previous host.
+
+To build locally, run `bun install --frozen-lockfile && bun run build:static`.
+Publish only `out/`. On other static hosts, serve `/intro.html` at `/intro`
+and `/product-map.html` at `/product-map`. The default `bun run build` keeps
+the Next.js server and its rewrite for Vercel.
 
 ## Commands (`just`)
 
